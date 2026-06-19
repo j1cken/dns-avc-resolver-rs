@@ -2,7 +2,7 @@
 
 Mimics ```dig +short -t AVC example.com``` as an HTTP REST API call.
 
-Test with 
+## Test 
 
 ```
 $ curl -vvv http://127.0.0.1:3000/resolve/mx1.vs-nfd.net                 (main*)
@@ -23,3 +23,6 @@ $ curl -vvv http://127.0.0.1:3000/resolve/mx1.vs-nfd.net                 (main*)
 {"domain":"mx1.vs-nfd.net","records":["source:DNS-AS,app-name:SMTP,app-fqdn:mx1.vs-nfd.net,app-id:L3:25,app-class:BD,ipv4:[193.34.29.201/32],ipv6:[2001:67c:21b0:4029:193:34:29:201/128],port-range:[TCP/25]"]}
 $
 ```
+## Container Image
+
+Find a container image at [quay.io](https://quay.io/repository/j1cken/dns-avc-resolver-rs).
