@@ -1,0 +1,2 @@
+podman build -t dns-avc-resolver-rs .
+podman run --rm dns-avc-resolver-rs
