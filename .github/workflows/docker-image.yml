@@ -1,0 +1,23 @@
+name: Docker Image CI
+
+on: workflow_dispatch
+
+
+jobs:
+
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Login to Quay.io
+      uses: docker/login-action@v3
+      with:
+        registry: quay.io
+        username: ${{ secrets.QUAY_USERNAME }}
+        password: ${{ secrets.QUAY_ROBOT_TOKEN }}
+    - name: Build the Docker image
+      run: docker build . --file Dockerfile --tag quay.io/j1cken/dns-avc-resolver-rs:latest
+    - name: Push to Quay.io
+      run: docker push quay.io/j1cken/dns-avc-resolver-rs:latest
