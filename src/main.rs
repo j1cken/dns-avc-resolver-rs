@@ -7,6 +7,12 @@ use std::net::SocketAddr;
 use tracing::info;
 use tracing_subscriber::{layer::SubscriberExt, util::SubscriberInitExt, EnvFilter};
 
+async fn shutdown_signal() {
+    tokio::signal::ctrl_c()
+        .await
+        .expect("failed to install CTRL+C handler");
+}
+
 #[tokio::main]
 async fn main() {
     // Initialise structured logging. Respect the RUST_LOG env variable;
@@ -35,5 +41,5 @@ async fn main() {
         .await
         .expect("failed to bind TCP listener");
 
-    axum::serve(listener, app).await.expect("server error");
+    axum::serve(listener, app).with_graceful_shutdown(shutdown_signal()).await.expect("server error");
 }

@@ -14,3 +14,4 @@ tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 hickory-resolver = { version = "0.24", features = ["tokio-runtime"] }
 hickory-proto = "0.24"
+signal = "0.7.0"
