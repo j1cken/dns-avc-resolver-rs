@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dns-avc-resolver
+  namespace: dns-avc-resolver
+  labels:
+    app: dns-avc-resolver
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  ingressClassName: contour
+  tls:
+    - hosts:
+        - dns-avc-resolver.kind.hstdby.xyz
+      secretName: dns-avc-resolver-tls
+  rules:
+    - host: dns-avc-resolver.kind.hstdby.xyz
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: dns-avc-resolver
+                port:
+                  number: 80
