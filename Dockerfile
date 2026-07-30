@@ -5,7 +5,7 @@ RUN apk add --no-cache musl-dev
 WORKDIR /app
 
 # Cache dependency compilation separately from source changes
-COPY Cargo.toml Cargo.lock ./
+COPY Cargo.toml ./
 RUN mkdir src && echo 'fn main(){}' > src/main.rs && \
     cargo build --release && \
     rm -rf src
